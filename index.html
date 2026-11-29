@@ -1,1 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Для мамы</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#fff4ec;--pink:#ff8fa3;--ink:#5a3a3a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Marker Felt","Comic Sans MS",system-ui,sans-serif;text-align:center;padding:24px 16px 60px}
+h1{font-size:32px;margin:28px 0 8px;color:var(--pink)}
+.sub{opacity:.8;margin-bottom:28px;font-size:18px}
+.card{background:#fff;border:3px solid var(--pink);border-radius:22px;padding:22px 18px;margin:0 auto 22px;max-width:420px;
+  opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s;box-shadow:0 6px 0 #ffd1da}
+.card.show{opacity:1;transform:none}
+.pic{font-size:76px;line-height:1.1}
+.cap{font-size:20px;margin-top:12px;line-height:1.35}
+.cap b{color:var(--pink)}
+video{width:100%;border-radius:16px;margin-top:12px;background:#000}
+</style>
+</head>
+<body>
+<h1>Мамочка, с днём рождения! 💖</h1>
+<p class="sub">Листай вниз, тут для тебя сюрприз</p>
+<div id="list"></div>
 
+<div class="card">
+  <div class="cap"><b>А теперь самое главное…</b> 🎬</div>
+  <video src="video.mp4" controls playsinline preload="metadata"></video>
+</div>
+
+<script>
+// Редактируй: [картинка-эмодзи, "Мама — это ..."]
+const panels = [
+  ["👩‍👧💞", "Мама — это тот, кто всегда рядом"],
+  ["🍲🥰", "Мама — это самый вкусный дом"],
+  ["🌷☀️", "Мама — это тепло, которое согревает в любую погоду"],
+  ["🤗💗", "Мама — это объятия, в которых всё хорошо"],
+  ["🌍👑", "Мама — это самая лучшая на свете"]
+];
+const list = document.getElementById("list");
+panels.forEach(([pic, text]) => {
+  const d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = `<div class="pic">${pic}</div><div class="cap">${text}</div>`;
+  list.appendChild(d);
+});
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold:.2});
+document.querySelectorAll(".card").forEach(c => io.observe(c));
+try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch(e){}
+</script>
+</body>
+</html>
